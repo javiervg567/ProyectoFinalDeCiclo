@@ -1,0 +1,577 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#F4F6FA;--surface:#fff;--border:#E2E8F2;--text:#0F172A;--muted:#64748B;
+    --blue:#1D6FEB;--blue-l:#EEF5FF;--blue-m:#BFDBFE;
+    --green:#16A34A;--green-l:#F0FDF4;
+    --amber:#D97706;--amber-l:#FFFBEB;
+    --red:#DC2626;--red-l:#FEF2F2;
+    --purple:#7C3AED;--purple-l:#F5F3FF;
+    --radius:10px;--r-sm:6px;
+    font-family:'DM Sans',sans-serif;font-size:13px;color:var(--text);
+  }
+  body{background:var(--bg)}
+  .app{display:flex;height:100vh;min-height:600px;overflow:hidden}
+  .sidebar{width:210px;min-width:210px;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:0}
+  .logo{padding:18px 16px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px}
+  .logo-mark{width:30px;height:30px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center}
+  .logo-mark svg{width:18px;height:18px;fill:#fff}
+  .logo-text{font-size:15px;font-weight:600;letter-spacing:-.3px}
+  .logo-sub{font-size:10px;color:var(--muted);font-weight:400}
+  .nav{flex:1;padding:10px 8px;display:flex;flex-direction:column;gap:2px;overflow-y:auto}
+  .nav-section{font-size:10px;font-weight:600;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;padding:10px 8px 4px}
+  .nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer;transition:background .12s;font-size:13px;font-weight:400;color:var(--muted)}
+  .nav-item:hover{background:var(--bg);color:var(--text)}
+  .nav-item.active{background:var(--blue-l);color:var(--blue);font-weight:500}
+  .nav-item svg{width:16px;height:16px;flex-shrink:0;opacity:.7}
+  .nav-item.active svg{opacity:1}
+  .sidebar-footer{padding:12px 8px;border-top:1px solid var(--border)}
+  .user-chip{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:var(--r-sm);cursor:pointer}
+  .user-chip:hover{background:var(--bg)}
+  .avatar{width:28px;height:28px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;flex-shrink:0}
+  .user-name{font-size:12px;font-weight:500}
+  .user-role{font-size:11px;color:var(--muted)}
+  .main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+  .topbar{height:52px;min-height:52px;background:var(--surface);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:12px}
+  .topbar-title{font-size:15px;font-weight:600;flex:1}
+  .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:var(--r-sm);cursor:pointer;font-size:12px;font-weight:500;border:none;font-family:inherit;transition:opacity .12s}
+  .btn-primary{background:var(--blue);color:#fff}
+  .btn-primary:hover{opacity:.88}
+  .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{background:var(--bg)}
+  .btn svg{width:14px;height:14px}
+  .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+  .badge-blue{background:var(--blue-l);color:var(--blue)}
+  .badge-green{background:var(--green-l);color:var(--green)}
+  .badge-amber{background:var(--amber-l);color:var(--amber)}
+  .badge-red{background:var(--red-l);color:var(--red)}
+  .badge-purple{background:var(--purple-l);color:var(--purple)}
+  .content{flex:1;overflow-y:auto;padding:20px}
+  .screen{display:none}
+  .screen.active{display:block}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .kpi-label{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:6px}
+  .kpi-value{font-size:24px;font-weight:600;line-height:1.1;margin-bottom:4px;font-family:'DM Mono',monospace}
+  .kpi-delta{font-size:11px;display:flex;align-items:center;gap:4px}
+  .kpi-delta.up{color:var(--green)}
+  .kpi-delta.down{color:var(--red)}
+  .kpi-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+  .card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .card-title{font-size:13px;font-weight:600}
+  .table{width:100%;border-collapse:collapse}
+  .table th{text-align:left;font-size:11px;font-weight:600;color:var(--muted);padding:6px 10px;border-bottom:1px solid var(--border);text-transform:uppercase;letter-spacing:.06em}
+  .table td{padding:9px 10px;border-bottom:1px solid var(--border);font-size:12px}
+  .table tr:last-child td{border-bottom:none}
+  .table tr:hover td{background:var(--bg)}
+  .progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:4px}
+  .progress-fill{height:100%;border-radius:3px;background:var(--blue)}
+  .chart-bars{display:flex;align-items:flex-end;gap:6px;height:100px;margin-top:10px}
+  .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .bar{width:100%;background:var(--blue-m);border-radius:3px 3px 0 0;transition:background .15s;cursor:pointer}
+  .bar:hover{background:var(--blue)}
+  .bar-label{font-size:10px;color:var(--muted)}
+  .input{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r-sm);font-family:inherit;font-size:13px;background:var(--surface);color:var(--text);outline:none}
+  .input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,111,235,.1)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+  .form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+  .label{font-size:12px;font-weight:500;color:var(--muted)}
+  .alert{padding:10px 14px;border-radius:var(--r-sm);display:flex;align-items:center;gap:10px;font-size:12px}
+  .alert-amber{background:var(--amber-l);border:1px solid #FDE68A;color:#92400E}
+  .alert-red{background:var(--red-l);border:1px solid #FCA5A5;color:#991B1B}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+  .cal-day{height:34px;display:flex;align-items:center;justify-content:center;border-radius:var(--r-sm);font-size:12px;cursor:pointer;border:1px solid transparent}
+  .cal-day:hover{background:var(--bg)}
+  .cal-day.today{background:var(--blue);color:#fff;font-weight:600}
+  .cal-day.has-event{border-color:var(--blue-m);background:var(--blue-l);color:var(--blue)}
+  .cal-day.empty{opacity:0}
+  .cal-header{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:6px}
+  .cal-dh{font-size:10px;font-weight:600;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase;letter-spacing:.06em}
+  .stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
+  .stat-row:last-child{border-bottom:none}
+  .login-wrap{display:flex;align-items:center;justify-content:center;height:100%;min-height:600px;background:var(--bg)}
+  .login-card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:36px;width:360px}
+  .login-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px;justify-content:center}
+  .login-title{font-size:20px;font-weight:600;margin-bottom:6px;text-align:center}
+  .login-sub{font-size:13px;color:var(--muted);text-align:center;margin-bottom:24px}
+  .tab-bar{display:flex;gap:2px;background:var(--bg);border:1px solid var(--border);border-radius:var(--r-sm);padding:3px;margin-bottom:18px}
+  .tab{flex:1;padding:6px;border-radius:4px;text-align:center;font-size:12px;font-weight:500;cursor:pointer;color:var(--muted)}
+  .tab.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:20px;font-size:11px;background:var(--bg);border:1px solid var(--border);cursor:pointer}
+  .chip.active{background:var(--blue-l);border-color:var(--blue-m);color:var(--blue)}
+  .notification-dot{width:7px;height:7px;background:var(--red);border-radius:50%;margin-left:auto}
+  .empty-state{text-align:center;padding:30px;color:var(--muted);font-size:12px}
+  .mini-chart{display:flex;gap:3px;align-items:flex-end;height:40px}
+  .mini-bar{background:var(--blue-m);border-radius:2px;width:8px}
+  .tooltip-hint{font-size:11px;color:var(--muted);margin-top:3px}
+  select{padding:7px 10px;border:1px solid var(--border);border-radius:var(--r-sm);font-family:inherit;font-size:12px;background:var(--surface);color:var(--text);outline:none;cursor:pointer}
+  select:focus{border-color:var(--blue)}
+  .search{display:flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--border);border-radius:var(--r-sm);background:var(--surface);width:220px}
+  .search input{border:none;outline:none;font-family:inherit;font-size:12px;background:transparent;color:var(--text);flex:1}
+  .search svg{width:14px;height:14px;color:var(--muted);flex-shrink:0}
+  .divider{height:1px;background:var(--border);margin:14px 0}
+  .stock-bar{height:4px;background:var(--border);border-radius:2px;overflow:hidden;margin-top:3px;width:80px}
+  .stock-fill{height:100%;border-radius:2px}
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:10px;font-weight:500}
+  .screen-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:18px}
+  .stab{padding:9px 16px;cursor:pointer;font-size:12px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+  .stab.active{color:var(--blue);border-bottom-color:var(--blue)}
+  .stab:hover:not(.active){color:var(--text)}
+  .portal-hero{background:linear-gradient(135deg,#1D6FEB 0%,#0F4DB5 100%);border-radius:var(--radius);padding:20px;color:#fff;margin-bottom:16px;position:relative;overflow:hidden}
+  .portal-hero::after{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .timeline-item{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)}
+  .timeline-item:last-child{border-bottom:none}
+  .timeline-dot{width:8px;height:8px;border-radius:50%;background:var(--blue);flex-shrink:0;margin-top:4px}
+  .timeline-dot.green{background:var(--green)}
+  .timeline-dot.amber{background:var(--amber)}
+</style>
+
+<div class="app" id="app">
+  <div class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zm0 10h8v8h-8zM3 13h8v8H3z"/></svg></div>
+      <div><div class="logo-text">Business Flow</div><div class="logo-sub">v1.0 · Beta</div></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-section">Principal</div>
+      <div class="nav-item active" onclick="goto('dashboard')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-section">Operaciones</div>
+      <div class="nav-item" onclick="goto('inventario')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+        Inventario
+        <div class="notification-dot"></div>
+      </div>
+      <div class="nav-item" onclick="goto('facturacion')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Facturación
+      </div>
+      <div class="nav-item" onclick="goto('reservas')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Reservas
+      </div>
+      <div class="nav-section">Clientes</div>
+      <div class="nav-item" onclick="goto('portal')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Portal del cliente
+      </div>
+      <div class="nav-item" onclick="goto('comunicaciones')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Comunicaciones
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="avatar">JV</div>
+        <div><div class="user-name">Javier Valle</div><div class="user-role">Administrador</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- LOGIN -->
+    <div class="screen active" id="screen-login" style="position:absolute;inset:0;z-index:99;display:none">
+      <div class="login-wrap">
+        <div class="login-card">
+          <div class="login-logo">
+            <div class="logo-mark"><svg viewBox="0 0 24 24"><path d="M3 3h8v8H3zm10 0h8v8h-8zm0 10h8v8h-8zM3 13h8v8H3z"/></svg></div>
+            <div style="font-size:18px;font-weight:600">Business Flow</div>
+          </div>
+          <div class="login-title">Bienvenido de nuevo</div>
+          <div class="login-sub">Accede a tu panel de gestión</div>
+          <div class="tab-bar">
+            <div class="tab active">Empleado</div>
+            <div class="tab">Cliente</div>
+          </div>
+          <div class="form-group">
+            <div class="label">Correo electrónico</div>
+            <input class="input" type="email" value="javier@businessflow.es" placeholder="tu@empresa.es">
+          </div>
+          <div class="form-group">
+            <div class="label">Contraseña</div>
+            <input class="input" type="password" value="••••••••">
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:18px">
+            <span style="font-size:12px;color:var(--blue);cursor:pointer">¿Olvidaste tu contraseña?</span>
+          </div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center;padding:10px" onclick="closeLogin()">Iniciar sesión</button>
+          <div style="text-align:center;margin-top:14px;font-size:12px;color:var(--muted)">¿Aún no tienes cuenta? <span style="color:var(--blue);cursor:pointer">Solicitar acceso</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar" id="topbar">
+      <div class="topbar-title" id="topbar-title">Dashboard</div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Buscar..." readonly></div>
+      <button class="btn btn-ghost" style="gap:6px;font-size:12px" onclick="showLogin()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        Login
+      </button>
+      <button class="btn btn-primary" id="topbar-cta" onclick="topCta()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Nuevo
+      </button>
+    </div>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <div class="screen active" id="screen-dashboard">
+        <div style="margin-bottom:18px">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:3px">Martes, 18 de marzo de 2025</div>
+          <div style="font-size:16px;font-weight:600">Buenos días, Javier 👋</div>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-icon" style="background:var(--blue-l)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="kpi-label">Ventas hoy</div>
+            <div class="kpi-value">1.847€</div>
+            <div class="kpi-delta up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+12% vs ayer</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-icon" style="background:var(--green-l)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+            <div class="kpi-label">Reservas hoy</div>
+            <div class="kpi-value">14</div>
+            <div class="kpi-delta up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>2 pendientes</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-icon" style="background:var(--amber-l)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M20 7H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1z"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div>
+            <div class="kpi-label">Stock crítico</div>
+            <div class="kpi-value">3</div>
+            <div class="kpi-delta down"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>Requiere atención</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-icon" style="background:var(--purple-l)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <div class="kpi-label">Clientes activos</div>
+            <div class="kpi-value">247</div>
+            <div class="kpi-delta up"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>+8 este mes</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Ventas — últimos 7 días</div>
+              <span class="badge badge-blue">Esta semana</span>
+            </div>
+            <div class="chart-bars" id="dash-chart">
+              <div class="bar-wrap"><div class="bar" style="height:55px" title="L: 1.200€"></div><div class="bar-label">L</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:72px" title="M: 1.580€"></div><div class="bar-label">M</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:44px" title="X: 960€"></div><div class="bar-label">X</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:88px" title="J: 1.930€"></div><div class="bar-label">J</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:100px" title="V: 2.190€"></div><div class="bar-label">V</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:60px" title="S: 1.310€"></div><div class="bar-label">S</div></div>
+              <div class="bar-wrap"><div class="bar" style="height:84px;background:var(--blue)" title="D: 1.847€"></div><div class="bar-label" style="color:var(--blue);font-weight:600">H</div></div>
+            </div>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;justify-content:space-between">
+              <div><div class="kpi-label">Total semana</div><div style="font-weight:600;font-size:14px">11.017€</div></div>
+              <div style="text-align:right"><div class="kpi-label">Ticket medio</div><div style="font-weight:600;font-size:14px">87€</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">Próximas reservas</div>
+              <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px" onclick="goto('reservas')">Ver todas</button>
+            </div>
+            <table class="table">
+              <tr><th>Cliente</th><th>Servicio</th><th>Hora</th><th>Estado</th></tr>
+              <tr><td>Ana García</td><td>Corte + color</td><td>10:00</td><td><span class="badge badge-green">Confirmada</span></td></tr>
+              <tr><td>Carlos M.</td><td>Manicura</td><td>11:30</td><td><span class="badge badge-green">Confirmada</span></td></tr>
+              <tr><td>Laura P.</td><td>Masaje</td><td>13:00</td><td><span class="badge badge-amber">Pendiente</span></td></tr>
+              <tr><td>Roberto S.</td><td>Corte</td><td>15:30</td><td><span class="badge badge-amber">Pendiente</span></td></tr>
+              <tr><td>Marta L.</td><td>Pedicura</td><td>17:00</td><td><span class="badge badge-blue">Lista espera</span></td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><div class="card-title">Alertas de stock</div><span class="badge badge-red">3 críticos</span></div>
+            <div class="alert alert-red" style="margin-bottom:10px">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              3 productos por debajo del stock mínimo
+            </div>
+            <table class="table">
+              <tr><th>Producto</th><th>Stock</th><th>Mínimo</th></tr>
+              <tr><td>Tinte rubio ceniza</td><td><span style="color:var(--red);font-weight:500">2 uds</span></td><td>10 uds</td></tr>
+              <tr><td>Champú keratina</td><td><span style="color:var(--red);font-weight:500">1 uds</span></td><td>5 uds</td></tr>
+              <tr><td>Mascarilla hidrat.</td><td><span style="color:var(--amber);font-weight:500">4 uds</span></td><td>8 uds</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Actividad reciente</div></div>
+            <div class="timeline-item">
+              <div class="timeline-dot green"></div>
+              <div><div style="font-size:12px;font-weight:500">Factura #0127 emitida</div><div class="tooltip-hint">Ana García · 84,50€ · hace 23 min</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div><div style="font-size:12px;font-weight:500">Reserva confirmada</div><div class="tooltip-hint">Carlos M. · 11:30h · hace 1h</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot amber"></div>
+              <div><div style="font-size:12px;font-weight:500">Alerta de stock</div><div class="tooltip-hint">Tinte rubio ceniza → 2 uds · hace 2h</div></div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot green"></div>
+              <div><div style="font-size:12px;font-weight:500">Nuevo cliente registrado</div><div class="tooltip-hint">Marta López · hace 3h</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVENTARIO -->
+      <div class="screen" id="screen-inventario">
+        <div class="alert alert-amber" style="margin-bottom:16px">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          3 productos con stock crítico. <span style="font-weight:600;cursor:pointer;text-decoration:underline">Ver alertas</span>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center">
+          <div class="search" style="width:260px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Buscar producto..."></div>
+          <select><option>Todas las categorías</option><option>Tintes</option><option>Champús</option><option>Mascarillas</option><option>Accesorios</option></select>
+          <select><option>Todos los almacenes</option><option>Almacén central</option><option>Almacén 2</option></select>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <span class="chip active">Activos</span>
+            <span class="chip">Stock bajo</span>
+            <span class="chip">Sin stock</span>
+          </div>
+        </div>
+        <div class="card" style="padding:0">
+          <table class="table">
+            <thead><tr><th style="padding-left:16px">Producto</th><th>Categoría</th><th>Precio</th><th>Stock actual</th><th>Almacén</th><th>Estado</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td style="padding-left:16px">
+                  <div style="font-weight:500">Tinte rubio ceniza N.8.1</div>
+                  <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">SKU: TIN-0042 · QR disponible</div>
+                </td>
+                <td><span class="tag" style="background:var(--blue-l);color:var(--blue)">Tintes</span></td>
+                <td style="font-family:'DM Mono',monospace">12,90€</td>
+                <td>
+                  <div style="color:var(--red);font-weight:600">2 uds</div>
+                  <div class="stock-bar"><div class="stock-fill" style="width:20%;background:var(--red)"></div></div>
+                  <div style="font-size:10px;color:var(--muted)">mín. 10 uds</div>
+                </td>
+                <td>Central</td>
+                <td><span class="badge badge-red">Crítico</span></td>
+                <td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">Editar</button></td>
+              </tr>
+              <tr>
+                <td style="padding-left:16px">
+                  <div style="font-weight:500">Champú keratina 500ml</div>
+                  <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">SKU: CHA-0018</div>
+                </td>
+                <td><span class="tag" style="background:var(--purple-l);color:var(--purple)">Champús</span></td>
+                <td style="font-family:'DM Mono',monospace">18,50€</td>
+                <td>
+                  <div style="color:var(--red);font-weight:600">1 uds</div>
+                  <div class="stock-bar"><div class="stock-fill" style="width:20%;background:var(--red)"></div></div>
+                  <div style="font-size:10px;color:var(--muted)">mín. 5 uds</div>
+                </td>
+                <td>Central</td>
+                <td><span class="badge badge-red">Crítico</span></td>
+                <td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">Editar</button></td>
+              </tr>
+              <tr>
+                <td style="padding-left:16px">
+                  <div style="font-weight:500">Mascarilla hidratante 250ml</div>
+                  <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">SKU: MAS-0031</div>
+                </td>
+                <td><span class="tag" style="background:var(--green-l);color:var(--green)">Mascarillas</span></td>
+                <td style="font-family:'DM Mono',monospace">9,80€</td>
+                <td>
+                  <div style="color:var(--amber);font-weight:600">4 uds</div>
+                  <div class="stock-bar"><div class="stock-fill" style="width:50%;background:var(--amber)"></div></div>
+                  <div style="font-size:10px;color:var(--muted)">mín. 8 uds</div>
+                </td>
+                <td>Almacén 2</td>
+                <td><span class="badge badge-amber">Bajo</span></td>
+                <td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">Editar</button></td>
+              </tr>
+              <tr>
+                <td style="padding-left:16px">
+                  <div style="font-weight:500">Acondicionador reparador</div>
+                  <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">SKU: ACO-0055</div>
+                </td>
+                <td><span class="tag" style="background:var(--purple-l);color:var(--purple)">Champús</span></td>
+                <td style="font-family:'DM Mono',monospace">14,20€</td>
+                <td>
+                  <div style="font-weight:600">22 uds</div>
+                  <div class="stock-bar"><div class="stock-fill" style="width:88%;background:var(--green)"></div></div>
+                  <div style="font-size:10px;color:var(--muted)">mín. 5 uds</div>
+                </td>
+                <td>Central</td>
+                <td><span class="badge badge-green">OK</span></td>
+                <td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">Editar</button></td>
+              </tr>
+              <tr>
+                <td style="padding-left:16px">
+                  <div style="font-weight:500">Tinte caoba N.4.5</div>
+                  <div style="font-size:11px;color:var(--muted);font-family:'DM Mono',monospace">SKU: TIN-0039</div>
+                </td>
+                <td><span class="tag" style="background:var(--blue-l);color:var(--blue)">Tintes</span></td>
+                <td style="font-family:'DM Mono',monospace">12,90€</td>
+                <td>
+                  <div style="font-weight:600">18 uds</div>
+                  <div class="stock-bar"><div class="stock-fill" style="width:90%;background:var(--green)"></div></div>
+                  <div style="font-size:10px;color:var(--muted)">mín. 10 uds</div>
+                </td>
+                <td>Central</td>
+                <td><span class="badge badge-green">OK</span></td>
+                <td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">Editar</button></td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="padding:10px 16px;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border)">
+            <div style="font-size:12px;color:var(--muted)">Mostrando 5 de 48 productos</div>
+            <div style="display:flex;gap:6px">
+              <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">Anterior</button>
+              <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px;background:var(--blue-l);color:var(--blue);border-color:var(--blue-m)">1</button>
+              <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">2</button>
+              <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">3</button>
+              <button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">Siguiente</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FACTURACIÓN -->
+      <div class="screen" id="screen-facturacion">
+        <div class="screen-tabs">
+          <div class="stab active">Facturas</div>
+          <div class="stab">Nueva factura</div>
+          <div class="stab">Proveedores</div>
+        </div>
+        <div style="display:flex;gap:10px;margin-bottom:16px">
+          <div class="search" style="width:260px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input placeholder="Buscar factura o cliente..."></div>
+          <select><option>Todos los estados</option><option>Pagada</option><option>Pendiente</option><option>Vencida</option></select>
+          <select><option>Este mes</option><option>Último trimestre</option><option>Este año</option></select>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:16px">
+          <div class="kpi"><div class="kpi-label">Facturado este mes</div><div class="kpi-value">8.240€</div><div class="kpi-delta up">+18% vs mes anterior</div></div>
+          <div class="kpi"><div class="kpi-label">Pendiente de cobro</div><div class="kpi-value" style="color:var(--amber)">1.390€</div><div class="kpi-delta">3 facturas pendientes</div></div>
+          <div class="kpi"><div class="kpi-label">Facturas emitidas</div><div class="kpi-value">127</div><div class="kpi-delta up">Este mes</div></div>
+        </div>
+        <div class="card" style="padding:0">
+          <table class="table">
+            <thead><tr><th style="padding-left:16px">Nº Factura</th><th>Cliente</th><th>Fecha</th><th>Importe</th><th>IVA</th><th>Estado</th><th>Acciones</th></tr></thead>
+            <tbody>
+              <tr><td style="padding-left:16px;font-family:'DM Mono',monospace">#0127</td><td>Ana García</td><td>18/03/2025</td><td style="font-family:'DM Mono',monospace">84,50€</td><td style="font-family:'DM Mono',monospace">17,74€</td><td><span class="badge badge-green">Pagada</span></td><td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">PDF</button></td></tr>
+              <tr><td style="padding-left:16px;font-family:'DM Mono',monospace">#0126</td><td>Carlos Moreno</td><td>17/03/2025</td><td style="font-family:'DM Mono',monospace">120,00€</td><td style="font-family:'DM Mono',monospace">25,20€</td><td><span class="badge badge-amber">Pendiente</span></td><td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">PDF</button></td></tr>
+              <tr><td style="padding-left:16px;font-family:'DM Mono',monospace">#0125</td><td>Laura Pérez</td><td>16/03/2025</td><td style="font-family:'DM Mono',monospace">65,00€</td><td style="font-family:'DM Mono',monospace">13,65€</td><td><span class="badge badge-green">Pagada</span></td><td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">PDF</button></td></tr>
+              <tr><td style="padding-left:16px;font-family:'DM Mono',monospace">#0124</td><td>Roberto Sanz</td><td>15/03/2025</td><td style="font-family:'DM Mono',monospace">200,00€</td><td style="font-family:'DM Mono',monospace">42,00€</td><td><span class="badge badge-red">Vencida</span></td><td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">PDF</button></td></tr>
+              <tr><td style="padding-left:16px;font-family:'DM Mono',monospace">#0123</td><td>Marta López</td><td>14/03/2025</td><td style="font-family:'DM Mono',monospace">47,80€</td><td style="font-family:'DM Mono',monospace">10,04€</td><td><span class="badge badge-green">Pagada</span></td><td><button class="btn btn-ghost" style="font-size:11px;padding:4px 10px">PDF</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RESERVAS -->
+      <div class="screen" id="screen-reservas">
+        <div class="grid-2">
+          <div>
+            <div class="card" style="margin-bottom:16px">
+              <div class="card-head"><div class="card-title">Calendario — Marzo 2025</div><div style="display:flex;gap:6px"><button class="btn btn-ghost" style="font-size:11px;padding:4px 8px">‹</button><button class="btn btn-ghost" style="font-size:11px;padding:4px 8px">›</button></div></div>
+              <div class="cal-header">
+                <div class="cal-dh">L</div><div class="cal-dh">M</div><div class="cal-dh">X</div><div class="cal-dh">J</div><div class="cal-dh">V</div><div class="cal-dh">S</div><div class="cal-dh">D</div>
+              </div>
+              <div class="cal-grid">
+                <div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div><div class="cal-day empty"></div>
+                <div class="cal-day">1</div><div class="cal-day">2</div>
+                <div class="cal-day has-event">3</div><div class="cal-day has-event">4</div><div class="cal-day has-event">5</div><div class="cal-day">6</div><div class="cal-day has-event">7</div><div class="cal-day">8</div><div class="cal-day">9</div>
+                <div class="cal-day has-event">10</div><div class="cal-day">11</div><div class="cal-day has-event">12</div><div class="cal-day has-event">13</div><div class="cal-day has-event">14</div><div class="cal-day">15</div><div class="cal-day">16</div>
+                <div class="cal-day has-event">17</div><div class="cal-day today">18</div><div class="cal-day">19</div><div class="cal-day has-event">20</div><div class="cal-day has-event">21</div><div class="cal-day">22</div><div class="cal-day">23</div>
+                <div class="cal-day has-event">24</div><div class="cal-day">25</div><div class="cal-day has-event">26</div><div class="cal-day">27</div><div class="cal-day has-event">28</div><div class="cal-day">29</div><div class="cal-day">30</div>
+                <div class="cal-day">31</div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div class="card-title">Nueva reserva</div></div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0"><div class="label">Cliente</div><input class="input" placeholder="Buscar cliente..."></div>
+                <div class="form-group" style="margin-bottom:0"><div class="label">Servicio</div><select style="width:100%"><option>Corte de pelo</option><option>Tinte</option><option>Manicura</option></select></div>
+              </div>
+              <div style="height:10px"></div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0"><div class="label">Fecha</div><input class="input" type="date" value="2025-03-19"></div>
+                <div class="form-group" style="margin-bottom:0"><div class="label">Hora</div><select style="width:100%"><option>09:00</option><option>09:30</option><option>10:00</option><option selected>10:30</option><option>11:00</option></select></div>
+              </div>
+              <div style="height:12px"></div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center">Comprobar disponibilidad</button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">Reservas del día — 18 mar</div><span class="badge badge-blue">14 reservas</span></div>
+            <table class="table">
+              <tr><th>Hora</th><th>Cliente</th><th>Servicio</th><th>Estado</th></tr>
+              <tr><td>09:00</td><td>Elena R.</td><td>Manicura</td><td><span class="badge badge-green">Completada</span></td></tr>
+              <tr><td>09:30</td><td>Pedro G.</td><td>Corte</td><td><span class="badge badge-green">Completada</span></td></tr>
+              <tr><td>10:00</td><td>Ana García</td><td>Corte + color</td><td><span class="badge badge-green">Confirmada</span></td></tr>
+              <tr><td>11:30</td><td>Carlos M.</td><td>Manicura</td><td><span class="badge badge-green">Confirmada</span></td></tr>
+              <tr><td>13:00</td><td>Laura P.</td><td>Masaje</td><td><span class="badge badge-amber">Pendiente</span></td></tr>
+              <tr><td>15:30</td><td>Roberto S.</td><td>Corte</td><td><span class="badge badge-amber">Pendiente</span></td></tr>
+              <tr><td>17:00</td><td>Marta L.</td><td>Pedicura</td><td><span class="badge badge-blue">Lista espera</span></td></tr>
+              <tr><td>18:00</td><td>–</td><td>–</td><td><span class="badge" style="background:var(--bg);color:var(--muted)">Libre</span></td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const screens={dashboard:'Dashboard',inventario:'Inventario',facturacion:'Facturación',reservas:'Reservas',portal:'Portal del cliente',comunicaciones:'Comunicaciones'};
+const ctas={dashboard:'Nuevo informe',inventario:'+ Producto',facturacion:'+ Factura',reservas:'+ Reserva',portal:'Editar perfil',comunicaciones:'Enviar campaña'};
+
+function goto(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const sc=document.getElementById('screen-'+id);
+  if(sc)sc.classList.add('active');
+  const items=document.querySelectorAll('.nav-item');
+  items.forEach(n=>{if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+id+"'"))n.classList.add('active')});
+  document.getElementById('topbar-title').textContent=screens[id]||id;
+  document.getElementById('topbar-cta').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> '+(ctas[id]||'Nuevo');
+}
+
+function showLogin(){
+  const l=document.getElementById('screen-login');
+  l.style.display='flex';
+  document.getElementById('sidebar').style.opacity='.3';
+  document.getElementById('topbar').style.opacity='.3';
+}
+
+function closeLogin(){
+  const l=document.getElementById('screen-login');
+  l.style.display='none';
+  document.getElementById('sidebar').style.opacity='1';
+  document.getElementById('topbar').style.opacity='1';
+}
+
+function topCta(){const t=document.getElementById('topbar-title').textContent;alert('Acción: '+t+' → abre modal de creación (prototipo)');}
+
+document.querySelectorAll('.stab').forEach(t=>{
+  t.addEventListener('click',function(){
+    this.closest('.screen-tabs').querySelectorAll('.stab').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',function(){
+    this.closest('.tab-bar').querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.chip').forEach(c=>{
+  c.addEventListener('click',function(){
+    this.closest('div').querySelectorAll('.chip').forEach(x=>x.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>

@@ -1,0 +1,427 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bl:#1565C0;--bl-l:#E3F2FD;--bl-m:#1976D2;
+  --gr:#2E7D32;--gr-l:#E8F5E9;
+  --am:#E65100;--am-l:#FFF3E0;
+  --rd:#B71C1C;--rd-l:#FFEBEE;
+  --pu:#6A1B9A;--pu-l:#F3E5F5;
+  --su:#F8F9FF;--te:#1A1C1E;--mu:#5F6368;--bo:#E0E0E0;
+  font-family:'Segoe UI',system-ui,sans-serif;font-size:13px;
+}
+body{background:#E8EAF0;padding:20px 12px}
+.page-title{text-align:center;margin-bottom:20px}
+.page-title h2{font-size:18px;font-weight:600;color:var(--te)}
+.page-title p{font-size:12px;color:var(--mu);margin-top:4px}
+.cols{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+.col{display:flex;flex-direction:column;align-items:center;gap:0}
+.col-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin-bottom:12px;text-align:center}
+.col-title span{display:inline-block;padding:4px 14px;border-radius:20px;font-size:11px}
+.phones-row{display:flex;gap:14px;align-items:flex-start}
+.phone{width:200px;background:#fff;border-radius:32px;overflow:hidden;box-shadow:0 6px 28px rgba(0,0,0,.16);border:5px solid #1A1C1E}
+.notch{height:24px;background:#1A1C1E;display:flex;align-items:center;justify-content:center}
+.pill{width:52px;height:7px;background:#2C2F33;border-radius:4px}
+.status{padding:3px 10px;display:flex;justify-content:space-between;font-size:8px;font-weight:700;color:#fff}
+.screen{min-height:360px;background:var(--su);overflow:hidden}
+.screen-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mu);text-align:center;margin-top:6px}
+
+/* components */
+.tbar{padding:9px 10px 6px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--bo);background:#fff}
+.tbar-title{font-size:13px;font-weight:600;color:var(--te);flex:1}
+.av{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:700;color:#fff;flex-shrink:0}
+.krow{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:6px 8px}
+.kcard{background:#fff;border:1px solid var(--bo);border-radius:12px;padding:9px 8px}
+.kcard .v{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.kcard .l{font-size:8px;color:var(--mu);margin-bottom:1px}
+.kcard .d{font-size:8px;margin-top:1px}
+.sec{font-size:9px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;padding:6px 8px 2px}
+.tile{display:flex;align-items:center;gap:8px;padding:7px 8px;background:#fff;border-radius:10px;margin:0 8px 3px}
+.ico{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.tile-main{font-size:11px;font-weight:600;color:var(--te)}
+.tile-sub{font-size:9px;color:var(--mu)}
+.bx{display:inline-flex;align-items:center;padding:1px 6px;border-radius:20px;font-size:8px;font-weight:700}
+.nb{position:absolute;bottom:56px;right:10px;width:36px;height:36px;background:var(--bl);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:300;box-shadow:0 3px 8px rgba(21,101,192,.4)}
+.nb.green{background:var(--gr)}
+.nbar{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bo);display:flex;padding:5px 0 7px}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ni-ico{width:26px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px}
+.ni-ico.a{background:var(--bl-l)}
+.ni-ico.ag{background:var(--gr-l)}
+.ni-lbl{font-size:8px;color:var(--mu);font-weight:500}
+.ni.act .ni-lbl{font-weight:700}
+.divline{height:1px;background:var(--bo);margin:0 8px}
+.row-item{display:flex;align-items:center;gap:7px;padding:6px 0;border-bottom:1px solid var(--bo)}
+.row-item:last-child{border-bottom:none}
+.chip{display:inline-flex;padding:2px 8px;border-radius:20px;font-size:9px;font-weight:600;border:1px solid var(--bo)}
+.chip.act{background:var(--bl);color:#fff;border-color:var(--bl)}
+.chip.actg{background:var(--gr);color:#fff;border-color:var(--gr)}
+.hero{background:var(--gr);color:#fff;margin:8px;border-radius:14px;padding:12px}
+.hero.bl{background:var(--bl)}
+.input{width:100%;padding:7px 9px;border:1px solid var(--bo);border-radius:8px;font-size:10px;background:#fff;color:var(--te);font-family:inherit}
+.btn{display:flex;align-items:center;justify-content:center;padding:8px;border-radius:10px;font-size:10px;font-weight:600;border:none;font-family:inherit;cursor:pointer;color:#fff}
+.pbar{height:4px;background:var(--bo);border-radius:2px;overflow:hidden;margin-top:2px}
+.pfill{height:100%;border-radius:2px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:0 8px}
+.cd{height:20px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:8px;font-weight:500;color:var(--mu)}
+.cd.t{background:var(--gr);color:#fff;font-weight:700}
+.cd.t.bl{background:var(--bl)}
+.cd.h{background:var(--gr-l);color:var(--gr);font-weight:600}
+.cd.hb{background:var(--bl-l);color:var(--bl);font-weight:600}
+.notice{padding:5px 8px;border-radius:8px;margin:4px 8px;font-size:9px;display:flex;align-items:center;gap:6px}
+.notice.am{background:var(--am-l);color:var(--am)}
+.notice.rd{background:var(--rd-l);color:var(--rd)}
+</style>
+
+<div class="page-title">
+  <h2>Business Flow — Prototipos duales</h2>
+  <p>Izquierda: App cliente (reservas) &nbsp;·&nbsp; Derecha: App admin/empleado (gestion completa)</p>
+</div>
+
+<div class="cols">
+
+  <!-- ======= APP CLIENTE ======= -->
+  <div class="col">
+    <div class="col-title"><span style="background:var(--gr-l);color:var(--gr)">App cliente — Flutter iOS/Android</span></div>
+    <div class="phones-row">
+
+      <!-- C1: Login cliente -->
+      <div>
+        <div class="phone">
+          <div class="notch"><div class="pill"></div></div>
+          <div class="status" style="background:var(--gr)"><span>9:41</span><span>WiFi ●●●</span></div>
+          <div class="screen" style="padding:16px 12px;display:flex;flex-direction:column;align-items:center;gap:9px">
+            <div style="width:46px;height:46px;background:var(--gr);border-radius:14px;display:flex;align-items:center;justify-content:center;margin-top:6px">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M3 3h8v8H3zm10 0h8v8h-8zm0 10h8v8h-8zM3 13h8v8H3z"/></svg>
+            </div>
+            <div style="font-size:15px;font-weight:700;color:var(--te)">Business Flow</div>
+            <div style="font-size:10px;color:var(--mu)">Area de clientes</div>
+            <div style="width:100%;margin-top:4px">
+              <div style="font-size:9px;color:var(--mu);margin-bottom:3px">Email</div>
+              <input class="input" value="ana@gmail.com" readonly>
+            </div>
+            <div style="width:100%">
+              <div style="font-size:9px;color:var(--mu);margin-bottom:3px">Contrasena</div>
+              <input class="input" type="password" value="••••••" readonly>
+            </div>
+            <button class="btn" style="width:100%;background:var(--gr)">Entrar</button>
+            <div style="font-size:9px;color:var(--mu)">No tienes cuenta? <span style="color:var(--gr)">Registrate</span></div>
+            <div style="margin-top:6px;padding:8px;background:var(--gr-l);border-radius:10px;width:100%;text-align:center">
+              <div style="font-size:9px;color:var(--gr);font-weight:600">Acceso exclusivo para clientes</div>
+              <div style="font-size:8px;color:var(--mu);margin-top:2px">Reserva, consulta y gestiona tus citas</div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">Login cliente</div>
+      </div>
+
+      <!-- C2: Inicio cliente -->
+      <div>
+        <div class="phone">
+          <div class="notch"><div class="pill"></div></div>
+          <div class="status" style="background:var(--gr)"><span>9:41</span><span>WiFi ●●●</span></div>
+          <div class="screen" style="position:relative">
+            <div class="tbar" style="background:var(--gr)">
+              <div class="tbar-title" style="color:#fff;font-size:12px">Hola, Ana!</div>
+              <div class="av" style="background:rgba(255,255,255,.25);color:#fff">AG</div>
+            </div>
+            <div class="hero" style="margin:8px;padding:12px">
+              <div style="font-size:9px;opacity:.8">Proxima cita</div>
+              <div style="font-size:13px;font-weight:700;margin:3px 0">Corte + color</div>
+              <div style="font-size:9px;opacity:.9">Martes 18 mar · 10:00h</div>
+              <div style="margin-top:8px;display:flex;gap:6px">
+                <button class="btn" style="flex:1;background:rgba(255,255,255,.2);font-size:9px;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:5px">Cancelar</button>
+                <button class="btn" style="flex:1;background:rgba(255,255,255,.2);font-size:9px;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:5px">Añadir al cal.</button>
+              </div>
+            </div>
+            <div class="notice am">⏰ Recordatorio enviado por SMS</div>
+            <div class="sec">Acciones rapidas</div>
+            <div class="tile"><div class="ico" style="background:var(--gr-l)">📅</div><div><div class="tile-main">Nueva reserva</div><div class="tile-sub">Ver disponibilidad</div></div></div>
+            <div class="tile"><div class="ico" style="background:var(--bl-l)">📋</div><div><div class="tile-main">Mis citas</div><div class="tile-sub">Historial completo</div></div></div>
+            <div class="tile"><div class="ico" style="background:(#FFF8E1)">🧾</div><div><div class="tile-main">Mis facturas</div><div class="tile-sub">Descarga PDF</div></div></div>
+            <div class="nb green">+</div>
+            <div class="nbar">
+              <div class="ni act"><div class="ni-ico ag">🏠</div><div class="ni-lbl" style="color:var(--gr)">Inicio</div></div>
+              <div class="ni"><div class="ni-ico">📅</div><div class="ni-lbl">Reservar</div></div>
+              <div class="ni"><div class="ni-ico">📋</div><div class="ni-lbl">Mis citas</div></div>
+              <div class="ni"><div class="ni-ico">👤</div><div class="ni-lbl">Perfil</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">Inicio cliente</div>
+      </div>
+
+      <!-- C3: Reservar -->
+      <div>
+        <div class="phone">
+          <div class="notch"><div class="pill"></div></div>
+          <div class="status" style="background:var(--gr)"><span>9:41</span><span>WiFi ●●●</span></div>
+          <div class="screen" style="position:relative">
+            <div class="tbar">
+              <div style="font-size:14px;color:var(--gr)">←</div>
+              <div class="tbar-title">Nueva reserva</div>
+            </div>
+            <div style="padding:6px 8px">
+              <div style="font-size:9px;color:var(--mu);margin-bottom:3px">Servicio</div>
+              <select style="width:100%;padding:7px 9px;border:1px solid var(--bo);border-radius:8px;font-size:10px;background:#fff;color:var(--te);margin-bottom:8px"><option>Corte de pelo — 30 min</option></select>
+              <div style="font-size:9px;color:var(--mu);margin-bottom:4px">Elige un dia</div>
+              <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-bottom:3px">
+                <div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">L</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">M</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">X</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">J</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">V</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">S</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">D</div>
+              </div>
+              <div class="cal-grid" style="padding:0;margin-bottom:8px">
+                <div></div><div></div><div></div><div></div><div></div><div class="cd">1</div><div class="cd">2</div>
+                <div class="cd hb">3</div><div class="cd hb">4</div><div class="cd">5</div><div class="cd hb">6</div><div class="cd hb">7</div><div class="cd">8</div><div class="cd">9</div>
+                <div class="cd hb">10</div><div class="cd">11</div><div class="cd hb">12</div><div class="cd">13</div><div class="cd hb">14</div><div class="cd">15</div><div class="cd">16</div>
+                <div class="cd">17</div><div class="cd t bl">18</div><div class="cd">19</div><div class="cd hb">20</div>
+              </div>
+              <div style="font-size:9px;color:var(--mu);margin-bottom:4px">Horas disponibles — 19 mar</div>
+              <div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:10px">
+                <span class="chip actg">09:00</span>
+                <span class="chip">09:30</span>
+                <span class="chip actg">10:30</span>
+                <span class="chip">11:00</span>
+                <span class="chip">12:00</span>
+                <span style="padding:2px 8px;border-radius:20px;font-size:9px;background:#eee;color:var(--mu);font-weight:500">10:00 ✗</span>
+                <span style="padding:2px 8px;border-radius:20px;font-size:9px;background:#eee;color:var(--mu);font-weight:500">11:30 ✗</span>
+              </div>
+              <button class="btn" style="width:100%;background:var(--gr)">Confirmar reserva — 10:30h</button>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">Hacer reserva</div>
+      </div>
+
+      <!-- C4: Mis citas -->
+      <div>
+        <div class="phone">
+          <div class="notch"><div class="pill"></div></div>
+          <div class="status" style="background:var(--gr)"><span>9:41</span><span>WiFi ●●●</span></div>
+          <div class="screen" style="position:relative">
+            <div class="tbar"><div class="tbar-title">Mis citas</div></div>
+            <div style="padding:4px 8px 0;display:flex;gap:4px">
+              <span class="chip actg">Proximas</span>
+              <span class="chip">Pasadas</span>
+              <span class="chip">Canceladas</span>
+            </div>
+            <div style="padding:6px 8px 60px">
+              <div style="background:#fff;border-radius:12px;border:1px solid var(--bo);padding:10px;margin-bottom:6px">
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+                  <div style="font-size:11px;font-weight:700">Corte + color</div>
+                  <span class="bx" style="background:var(--gr-l);color:var(--gr)">Confirmada</span>
+                </div>
+                <div style="font-size:9px;color:var(--mu)">Martes 18 mar · 10:00h · 90 min</div>
+                <div style="height:1px;background:var(--bo);margin:7px 0"></div>
+                <div style="display:flex;gap:5px">
+                  <button class="btn" style="flex:1;background:var(--rd-l);color:var(--rd);font-size:9px;padding:5px;border-radius:8px">Cancelar</button>
+                  <button class="btn" style="flex:1;background:var(--bl-l);color:var(--bl);font-size:9px;padding:5px;border-radius:8px">Reprogramar</button>
+                </div>
+              </div>
+              <div style="background:#fff;border-radius:12px;border:1px solid var(--bo);padding:10px;margin-bottom:6px">
+                <div style="display:flex;justify-content:space-between;margin-bottom:5px">
+                  <div style="font-size:11px;font-weight:700">Manicura</div>
+                  <span class="bx" style="background:var(--am-l);color:var(--am)">Lista espera</span>
+                </div>
+                <div style="font-size:9px;color:var(--mu)">Miercoles 19 mar · 12:00h · 45 min</div>
+                <div style="height:1px;background:var(--bo);margin:7px 0"></div>
+                <div style="font-size:9px;color:var(--am)">Posicion en lista de espera: #2</div>
+              </div>
+              <div class="sec" style="padding:4px 0">Pasadas</div>
+              <div style="background:#fff;border-radius:10px;border:1px solid var(--bo);padding:8px;margin-bottom:4px;display:flex;align-items:center;gap:8px">
+                <div style="flex:1"><div style="font-size:10px;font-weight:600">Pedicura</div><div style="font-size:8px;color:var(--mu)">04/03/2025 · 45,00€</div></div>
+                <span style="font-size:9px;color:var(--gr)">↓ Factura</span>
+              </div>
+            </div>
+            <div class="nbar">
+              <div class="ni"><div class="ni-ico ag">🏠</div><div class="ni-lbl">Inicio</div></div>
+              <div class="ni"><div class="ni-ico">📅</div><div class="ni-lbl">Reservar</div></div>
+              <div class="ni act"><div class="ni-ico ag">📋</div><div class="ni-lbl" style="color:var(--gr)">Mis citas</div></div>
+              <div class="ni"><div class="ni-ico">👤</div><div class="ni-lbl">Perfil</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">Mis citas</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ======= APP ADMIN ======= -->
+  <div class="col">
+    <div class="col-title"><span style="background:var(--bl-l);color:var(--bl)">App admin/empleado — Flutter iOS/Android</span></div>
+    <div class="phones-row">
+
+      <!-- A1: Dashboard admin -->
+      <div>
+        <div class="phone">
+          <div class="notch"><div class="pill"></div></div>
+          <div class="status" style="background:var(--bl)"><span>9:41</span><span>WiFi ●●●</span></div>
+          <div class="screen" style="position:relative">
+            <div class="tbar" style="background:var(--bl)">
+              <div class="tbar-title" style="color:#fff;font-size:12px">Buenos dias, Javier</div>
+              <div class="av" style="background:rgba(255,255,255,.25);color:#fff;font-size:9px">JV</div>
+            </div>
+            <div class="krow">
+              <div class="kcard"><div class="l">Ventas hoy</div><div class="v">1.847€</div><div class="d" style="color:var(--gr)">↑ +12%</div></div>
+              <div class="kcard"><div class="l">Reservas</div><div class="v">14</div><div class="d" style="color:var(--mu)">2 pend.</div></div>
+              <div class="kcard"><div class="l">Stock critico</div><div class="v" style="color:var(--am)">3</div><div class="d" style="color:var(--am)">Atencion</div></div>
+              <div class="kcard"><div class="l">Clientes</div><div class="v">247</div><div class="d" style="color:var(--gr)">↑ +8</div></div>
+            </div>
+            <div class="sec">Reservas pendientes</div>
+            <div class="tile"><div class="ico" style="background:var(--am-l)">⏳</div><div style="flex:1"><div class="tile-main">Laura P. — Masaje</div><div class="tile-sub">13:00h · Confirmar o rechazar</div></div><span class="bx" style="background:var(--am-l);color:var(--am)">Pend</span></div>
+            <div class="tile"><div class="ico" style="background:var(--am-l)">⏳</div><div style="flex:1"><div class="tile-main">Roberto S. — Corte</div><div class="tile-sub">15:30h · Confirmar o rechazar</div></div><span class="bx" style="background:var(--am-l);color:var(--am)">Pend</span></div>
+            <div class="sec" style="margin-top:2px">Alertas de stock</div>
+            <div class="notice rd" style="margin:0 8px 3px">⚠ Tinte rubio ceniza — 2 uds (min. 10)</div>
+            <div class="notice rd" style="margin:0 8px 3px">⚠ Champu keratina — 1 uds (min. 5)</div>
+            <div class="nb">+</div>
+            <div class="nbar">
+              <div class="ni act"><div class="ni-ico a">⊞</div><div class="ni-lbl" style="color:var(--bl)">Inicio</div></div>
+              <div class="ni"><div class="ni-ico">📅</div><div class="ni-lbl">Reservas</div></div>
+              <div class="ni"><div class="ni-ico">📦</div><div class="ni-lbl">Stock</div></div>
+              <div class="ni"><div class="ni-ico">🧾</div><div class="ni-lbl">Facturas</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">Dashboard admin</div>
+      </div>
+
+      <!-- A2: Reservas admin -->
+      <div>
+        <div class="phone">
+          <div class="notch"><div class="pill"></div></div>
+          <div class="status" style="background:var(--bl)"><span>9:41</span><span>WiFi ●●●</span></div>
+          <div class="screen" style="position:relative">
+            <div class="tbar"><div class="tbar-title">Reservas</div><span style="font-size:9px;color:var(--bl);font-weight:700">Hoy · 18 mar</span></div>
+            <div style="padding:4px 8px;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;margin-bottom:2px">
+              <div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">L</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">M</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">X</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">J</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">V</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">S</div><div style="font-size:7px;color:var(--mu);text-align:center;font-weight:700">D</div>
+            </div>
+            <div class="cal-grid" style="margin-bottom:6px">
+              <div></div><div></div><div></div><div></div><div></div><div class="cd">1</div><div class="cd">2</div>
+              <div class="cd hb">3</div><div class="cd hb">4</div><div class="cd">5</div><div class="cd hb">6</div><div class="cd hb">7</div><div class="cd">8</div><div class="cd">9</div>
+              <div class="cd hb">10</div><div class="cd">11</div><div class="cd hb">12</div><div class="cd">13</div><div class="cd hb">14</div><div class="cd">15</div><div class="cd">16</div>
+              <div class="cd">17</div><div class="cd t">18</div><div class="cd">19</div><div class="cd hb">20</div>
+            </div>
+            <div style="padding:0 8px 60px">
+              <div class="tile" style="margin:0 0 3px"><div style="font-size:9px;font-weight:700;color:var(--gr);min-width:30px">09:00</div><div style="flex:1"><div class="tile-main">Elena R. — Manicura</div></div><span class="bx" style="background:var(--gr-l);color:var(--gr)">Hecho</span></div>
+              <div class="tile" style="margin:0 0 3px"><div style="font-size:9px;font-weight:700;color:var(--bl);min-width:30px">10:00</div><div style="flex:1"><div class="tile-main">Ana Garcia — Corte+color</div></div><span class="bx" style="background:var(--bl-l);color:var(--bl)">Conf.</span></div>
+              <div class="tile" style="margin:0 0 3px"><div style="font-size:9px;font-weight:700;color:var(--am);min-width:30px">13:00</div><div style="flex:1"><div class="tile-main">Laura P. — Masaje</div></div><span class="bx" style="background:var(--am-l);color:var(--am)">Pend.</span></div>
+              <div style="background:#fff;border-radius:10px;border:1px solid var(--am);padding:8px;margin-top:4px">
+                <div style="font-size:9px;font-weight:700;color:var(--am);margin-bottom:5px">Confirmar reserva de Laura P.</div>
+                <div style="display:flex;gap:5px">
+                  <button class="btn" style="flex:1;background:var(--rd);font-size:9px;padding:5px;border-radius:8px">Rechazar</button>
+                  <button class="btn" style="flex:1;background:var(--gr);font-size:9px;padding:5px;border-radius:8px">Confirmar</button>
+                </div>
+              </div>
+            </div>
+            <div class="nbar">
+              <div class="ni"><div class="ni-ico a">⊞</div><div class="ni-lbl">Inicio</div></div>
+              <div class="ni act"><div class="ni-ico a">📅</div><div class="ni-lbl" style="color:var(--bl)">Reservas</div></div>
+              <div class="ni"><div class="ni-ico">📦</div><div class="ni-lbl">Stock</div></div>
+              <div class="ni"><div class="ni-ico">🧾</div><div class="ni-lbl">Facturas</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">Reservas admin</div>
+      </div>
+
+      <!-- A3: Inventario admin -->
+      <div>
+        <div class="phone">
+          <div class="notch"><div class="pill"></div></div>
+          <div class="status" style="background:var(--bl)"><span>9:41</span><span>WiFi ●●●</span></div>
+          <div class="screen" style="position:relative">
+            <div class="tbar"><div class="tbar-title">Inventario</div><span class="bx" style="background:var(--rd-l);color:var(--rd)">3 criticos</span></div>
+            <div style="padding:4px 8px;display:flex;gap:4px">
+              <span class="chip act">Todos</span>
+              <span class="chip">Tintes</span>
+              <span class="chip">Champus</span>
+            </div>
+            <div style="padding:4px 8px 60px">
+              <div style="background:#fff;border-radius:10px;border:1px solid var(--rd);padding:9px;margin-bottom:4px">
+                <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px">
+                  <div class="ico" style="background:var(--rd-l);width:28px;height:28px;font-size:12px">🎨</div>
+                  <div style="flex:1"><div style="font-size:10px;font-weight:700">Tinte rubio ceniza</div><div style="font-size:8px;color:var(--mu)">SKU: TIN-0042</div></div>
+                  <span class="bx" style="background:var(--rd-l);color:var(--rd)">2 uds</span>
+                </div>
+                <div class="pbar"><div class="pfill" style="width:20%;background:var(--rd)"></div></div>
+                <div style="font-size:8px;color:var(--mu);margin-top:1px">Min: 10 uds · <span style="color:var(--rd);font-weight:600">Reponer urgente</span></div>
+                <div style="display:flex;gap:5px;margin-top:6px">
+                  <button class="btn" style="flex:1;background:var(--bl);font-size:8px;padding:4px;border-radius:7px">Actualizar stock</button>
+                  <button class="btn" style="flex:1;background:var(--am-l);color:var(--am);font-size:8px;padding:4px;border-radius:7px">Contactar proveedor</button>
+                </div>
+              </div>
+              <div style="background:#fff;border-radius:10px;border:1px solid var(--bo);padding:9px;margin-bottom:4px">
+                <div style="display:flex;align-items:center;gap:7px">
+                  <div class="ico" style="background:var(--gr-l);width:28px;height:28px;font-size:12px">🧴</div>
+                  <div style="flex:1"><div style="font-size:10px;font-weight:700">Acondicionador reparador</div><div style="font-size:8px;color:var(--mu)">SKU: ACO-0055</div></div>
+                  <span class="bx" style="background:var(--gr-l);color:var(--gr)">22 uds</span>
+                </div>
+                <div class="pbar" style="margin-top:5px"><div class="pfill" style="width:88%;background:var(--gr)"></div></div>
+              </div>
+              <div style="background:#fff;border-radius:10px;border:1px solid var(--bo);padding:8px;display:flex;align-items:center;gap:8px">
+                <div style="font-size:20px">📷</div>
+                <div><div style="font-size:10px;font-weight:600;color:var(--bl)">Escanear QR</div><div style="font-size:8px;color:var(--mu)">Buscar producto por codigo</div></div>
+              </div>
+            </div>
+            <div class="nb">+</div>
+            <div class="nbar">
+              <div class="ni"><div class="ni-ico a">⊞</div><div class="ni-lbl">Inicio</div></div>
+              <div class="ni"><div class="ni-ico">📅</div><div class="ni-lbl">Reservas</div></div>
+              <div class="ni act"><div class="ni-ico a">📦</div><div class="ni-lbl" style="color:var(--bl)">Stock</div></div>
+              <div class="ni"><div class="ni-ico">🧾</div><div class="ni-lbl">Facturas</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">Inventario admin</div>
+      </div>
+
+      <!-- A4: Facturas admin -->
+      <div>
+        <div class="phone">
+          <div class="notch"><div class="pill"></div></div>
+          <div class="status" style="background:var(--bl)"><span>9:41</span><span>WiFi ●●●</span></div>
+          <div class="screen" style="position:relative">
+            <div class="tbar"><div class="tbar-title">Facturas</div><button class="btn" style="background:var(--bl);font-size:9px;padding:4px 8px;border-radius:8px">+ Nueva</button></div>
+            <div class="krow" style="grid-template-columns:1fr 1fr 1fr;gap:4px;padding:6px 8px">
+              <div class="kcard" style="padding:7px"><div class="l">Este mes</div><div class="v" style="font-size:13px">8.240€</div></div>
+              <div class="kcard" style="padding:7px"><div class="l">Pendiente</div><div class="v" style="font-size:13px;color:var(--am)">1.390€</div></div>
+              <div class="kcard" style="padding:7px"><div class="l">Emitidas</div><div class="v" style="font-size:13px">127</div></div>
+            </div>
+            <div style="padding:0 8px 4px;display:flex;gap:4px">
+              <span class="chip act">Todas</span>
+              <span class="chip">Pagadas</span>
+              <span class="chip">Pendientes</span>
+            </div>
+            <div style="padding:0 8px 60px">
+              <div style="background:#fff;border-radius:10px;border:1px solid var(--bo);padding:9px;margin-bottom:4px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div><div style="font-size:10px;font-weight:700">#0127 · Ana Garcia</div><div style="font-size:8px;color:var(--mu)">18/03/2025 · IVA: 17,74€</div></div>
+                  <div style="text-align:right"><div style="font-size:12px;font-weight:700;color:var(--bl)">84,50€</div><span class="bx" style="background:var(--gr-l);color:var(--gr)">Pagada</span></div>
+                </div>
+                <button class="btn" style="width:100%;background:var(--bl-l);color:var(--bl);font-size:9px;padding:4px;border-radius:7px;margin-top:6px">Descargar PDF</button>
+              </div>
+              <div style="background:#fff;border-radius:10px;border:1px solid var(--am);padding:9px;margin-bottom:4px">
+                <div style="display:flex;justify-content:space-between;align-items:center">
+                  <div><div style="font-size:10px;font-weight:700">#0126 · Carlos Moreno</div><div style="font-size:8px;color:var(--mu)">17/03/2025 · IVA: 25,20€</div></div>
+                  <div style="text-align:right"><div style="font-size:12px;font-weight:700;color:var(--bl)">120,00€</div><span class="bx" style="background:var(--am-l);color:var(--am)">Pendiente</span></div>
+                </div>
+                <div style="display:flex;gap:5px;margin-top:6px">
+                  <button class="btn" style="flex:1;background:var(--bl-l);color:var(--bl);font-size:9px;padding:4px;border-radius:7px">PDF</button>
+                  <button class="btn" style="flex:1;background:var(--gr);font-size:9px;padding:4px;border-radius:7px">Marcar pagada</button>
+                </div>
+              </div>
+            </div>
+            <div class="nbar">
+              <div class="ni"><div class="ni-ico a">⊞</div><div class="ni-lbl">Inicio</div></div>
+              <div class="ni"><div class="ni-ico">📅</div><div class="ni-lbl">Reservas</div></div>
+              <div class="ni"><div class="ni-ico">📦</div><div class="ni-lbl">Stock</div></div>
+              <div class="ni act"><div class="ni-ico a">🧾</div><div class="ni-lbl" style="color:var(--bl)">Facturas</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="screen-label">Facturas admin</div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
